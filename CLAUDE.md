@@ -4,7 +4,7 @@ Tipo: código. Trabajo de la materia de Angular (no es de Monacua, Tueste ni REV
 
 ## Cómo trabajar aquí
 - Leer `CORRECCIONES.md` y `ACIERTOS.md` antes de empezar; anotar cada corrección/fallo y cada acierto en el momento.
-- Ramas `feat/`/`fix/`; `main` solo por PR (el merge lo hace Santiago).
+- Proyecto del SENA, no se despliega: **sin `staging`**, todo va a `main` (lo dijo Santiago el 2026-12-13). Ramas `feat/`/`fix/` con PR directo a `main`; el merge lo hace Santiago. El hook global bloquea `git push` a `main`: ese push lo corre Santiago.
 
 ## Comandos
 - Desarrollo: `npx ng serve` → http://localhost:4200 (en `.claude/launch.json` como "taller")
