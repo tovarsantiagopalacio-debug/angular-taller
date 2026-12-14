@@ -24,5 +24,6 @@ describe('App', () => {
     expect(nav?.textContent).toContain('Pídelo U');
     expect(nav?.textContent).toContain('Mini tienda');
     expect(nav?.textContent).toContain('Laboratorios');
+    expect(nav?.textContent).toContain('Árbitro');
   });
 });

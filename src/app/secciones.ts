@@ -39,4 +39,11 @@ export const SECCIONES: Seccion[] = [
     temas: 'Tarjeta de perfil, galería de libros y dashboard espacial con [(ngModel)]',
     lista: true,
   },
+  {
+    ruta: '/arbitro',
+    nombre: 'Árbitro (protegida)',
+    guia: 'Rutas protegidas con guards (canActivate y canDeactivate)',
+    temas: 'CanActivateFn con redirección a /ingreso, CanDeactivateFn para cambios sin guardar',
+    lista: true,
+  },
 ];
