@@ -1,0 +1,25 @@
+<article class="tarjeta pila" [class.agotado]="agotado()">
+  <div class="fila entre">
+    <h3>{{ product().name }}</h3>
+    @if (product().featured) {
+      <span class="etiqueta etiqueta-oro">★ Destacado</span>
+    }
+  </div>
+
+  <p class="precio">{{ product().price | cop }}</p>
+
+  @if (agotado()) {
+    <p class="etiqueta etiqueta-alerta">Agotado</p>
+  } @else {
+    <p class="texto-suave">Quedan {{ product().stock }} unidades</p>
+  }
+
+  <div class="fila entre">
+    <app-quantity-picker [(quantity)]="quantity" [max]="product().stock" [disabled]="agotado()" />
+    <p class="subtotal">Subtotal: <strong>{{ subtotal() | cop }}</strong></p>
+  </div>
+
+  <button class="btn btn-principal" type="button" (click)="comprar()" [disabled]="agotado()">
+    Comprar {{ quantity() }}
+  </button>
+</article>
