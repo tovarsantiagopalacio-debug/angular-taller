@@ -18,4 +18,11 @@ export const SECCIONES: Seccion[] = [
     temas: 'Componentes, data binding, @if/@for/@switch, signal, computed, effect',
     lista: true,
   },
+  {
+    ruta: '/pidelo-u',
+    nombre: 'Pídelo U',
+    guia: 'Piezas Conectadas: servicios (Angular 22)',
+    temas: '@Service(), inject(), estado privado con signals, servicios compartidos, input() y output()',
+    lista: true,
+  },
 ];

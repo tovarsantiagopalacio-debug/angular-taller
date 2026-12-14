@@ -15,11 +15,12 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('muestra el menú con Inicio y Arena U', async () => {
+  it('muestra el menú con Inicio, Arena U y Pídelo U', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const nav = (fixture.nativeElement as HTMLElement).querySelector('nav');
     expect(nav?.textContent).toContain('Inicio');
     expect(nav?.textContent).toContain('Arena U');
+    expect(nav?.textContent).toContain('Pídelo U');
   });
 });

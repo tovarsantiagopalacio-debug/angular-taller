@@ -1,0 +1,13 @@
+<article class="tarjeta pila">
+  <h3>{{ producto().nombre }}</h3>
+  <p class="precio">${{ producto().precio }}</p>
+  <!-- El estado se dice con texto, no solo con color. -->
+  @if (enPedido() > 0) {
+    <p class="estado"><span class="etiqueta etiqueta-ok">En tu pedido: {{ enPedido() }}</span></p>
+  } @else {
+    <p class="estado"><span class="etiqueta etiqueta-info">Aún no lo pides</span></p>
+  }
+  <button class="btn btn-principal" type="button" (click)="pedirAgregar()">
+    Agregar {{ producto().nombre }}
+  </button>
+</article>

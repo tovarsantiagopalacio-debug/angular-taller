@@ -1,0 +1,6 @@
+<li class="fila entre">
+  <span>{{ producto().nombre }} · ${{ producto().precio }}</span>
+  <button class="btn" type="button" (click)="pedirQuitar()" [attr.aria-label]="'Quitar ' + producto().nombre">
+    Quitar
+  </button>
+</li>

@@ -1,0 +1,14 @@
+<article class="tarjeta pila">
+  <h3>Tu pedido</h3>
+  <p aria-live="polite">
+    {{ carrito.cantidad() }} productos · <strong>${{ carrito.total() }}</strong>
+  </p>
+  <div class="fila">
+    @for (p of productos; track p.id) {
+      <button class="btn" type="button" (click)="carrito.agregar(p)">+ {{ p.nombre }}</button>
+    }
+    <button class="btn" type="button" (click)="carrito.vaciar()" [disabled]="carrito.cantidad() === 0">
+      Vaciar
+    </button>
+  </div>
+</article>

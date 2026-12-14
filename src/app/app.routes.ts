@@ -16,6 +16,10 @@ export const routes: Routes = [
     loadChildren: () => import('./arena-u/arena-u.routes').then((m) => m.ARENA_U_ROUTES),
   },
   {
+    path: 'pidelo-u',
+    loadChildren: () => import('./pidelo-u/pidelo-u.routes').then((m) => m.PIDELO_U_ROUTES),
+  },
+  {
     path: '**',
     title: 'Página no encontrada · Taller Angular 22',
     loadComponent: () =>
