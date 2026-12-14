@@ -21,6 +21,10 @@
   gap: var(--esp-2);
 }
 
+/* Sin esto el menú crece al ancho de todos sus enlaces y la página
+   se sale por la derecha en el celular; así el menú hace scroll. */
+.barra > * { min-width: 0; }
+
 .marca {
   display: inline-flex;
   align-items: center;
@@ -78,6 +82,9 @@ main {
   padding: var(--esp-3) var(--esp-2) var(--esp-6);
   max-width: 1120px;
   margin: 0 auto;
+  /* En la rejilla de escritorio, sin esto main crece al ancho de la barra
+     de niveles (que tiene scroll propio) y la página se sale por la derecha. */
+  min-width: 0;
 }
 
 main:focus { outline: none; }
