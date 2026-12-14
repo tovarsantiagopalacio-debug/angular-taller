@@ -1,0 +1,19 @@
+:host { display: grid; gap: var(--esp-3); }
+h1, h2, p { margin: 0; }
+
+.panel {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-3);
+  border-radius: 16px;
+  background: #101433;
+  color: #f2f3ff;
+  transition: background-color 0.2s;
+}
+
+.panel input { color: var(--tinta); }
+.estado { font-weight: 700; }
+.panico { border-color: #ff8a80; color: #fff; background: transparent; }
+
+.alerta-roja { background: #8b0000; }
+.alerta-roja .estado { color: #fff; text-decoration: underline; }

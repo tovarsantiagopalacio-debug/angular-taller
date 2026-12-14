@@ -25,4 +25,18 @@ export const SECCIONES: Seccion[] = [
     temas: '@Service(), inject(), estado privado con signals, servicios compartidos, input() y output()',
     lista: true,
   },
+  {
+    ruta: '/tienda',
+    nombre: 'Mini tienda',
+    guia: 'Taller: componentes y data binding (Angular 22)',
+    temas: 'Estado en el padre, input.required(), output() (buy/remove), model() con [(quantity)]',
+    lista: true,
+  },
+  {
+    ruta: '/labs',
+    nombre: 'Laboratorios',
+    guia: 'Capítulos 1, 2 y 3 (introducción, componentes, data binding)',
+    temas: 'Tarjeta de perfil, galería de libros y dashboard espacial con [(ngModel)]',
+    lista: true,
+  },
 ];

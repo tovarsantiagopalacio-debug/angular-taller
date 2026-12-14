@@ -20,6 +20,15 @@ export const routes: Routes = [
     loadChildren: () => import('./pidelo-u/pidelo-u.routes').then((m) => m.PIDELO_U_ROUTES),
   },
   {
+    path: 'tienda',
+    title: 'Mini tienda · Taller Angular 22',
+    loadComponent: () => import('./tienda/tienda').then((m) => m.Tienda),
+  },
+  {
+    path: 'labs',
+    loadChildren: () => import('./labs/labs').then((m) => m.LABS_ROUTES),
+  },
+  {
     path: '**',
     title: 'Página no encontrada · Taller Angular 22',
     loadComponent: () =>

@@ -1,0 +1,50 @@
+<h1>Capítulo 3 · Dashboard espacial</h1>
+
+<div class="demuestra">
+  <p><strong>Qué demuestra:</strong> los cuatro tipos de binding en una sola pantalla.</p>
+  <ul>
+    <li>Interpolación: <code ngNonBindable>{{ contador() }}</code>.</li>
+    <li>Property binding: <code>[disabled]="mision().trim().length === 0"</code>.</li>
+    <li>Event binding: <code>(click)="asignar()"</code> sube el contador y limpia con <code>.set('')</code>.</li>
+    <li>Dos vías: <code>[(ngModel)]</code> sobre el signal y un hijo con <code>model('')</code> usado como <code>[(valor)]</code>.</li>
+    <li>Clase dinámica: <code>[class.alerta-roja]="alarma()"</code>.</li>
+  </ul>
+</div>
+
+<div class="panel" [class.alerta-roja]="alarma()">
+  <div class="fila entre">
+    <h2>Centro de control</h2>
+    <p class="estado" role="status">
+      @if (alarma()) {
+        ALERTA ROJA ACTIVA
+      } @else {
+        Todo en orden
+      }
+    </p>
+  </div>
+
+  <label class="campo">
+    <span>Misión (input con [(ngModel)])</span>
+    <input type="text" [(ngModel)]="mision" placeholder="Escribe una misión" />
+  </label>
+
+  <app-campo-mision [(valor)]="mision" />
+
+  <p>Vista previa: <strong>{{ mision() || '—' }}</strong></p>
+
+  <div class="fila">
+    <button class="btn btn-principal" type="button" (click)="asignar()" [disabled]="mision().trim().length === 0">
+      Asignar
+    </button>
+    <button class="btn panico" type="button" (click)="panico()" [attr.aria-pressed]="alarma()">
+      {{ alarma() ? 'Apagar alarma' : 'Botón de pánico' }}
+    </button>
+  </div>
+
+  <p aria-live="polite">
+    Misiones asignadas: <strong>{{ contador() }}</strong>
+    @if (ultima()) {
+      · Última: {{ ultima() }}
+    }
+  </p>
+</div>
