@@ -119,3 +119,8 @@ Son 22 pruebas en 7 archivos:
   - contadores con `aria-live`;
   - se puede usar todo con el teclado.
 - **Datos ficticios**: los equipos, productos, precios y personas son de ejemplo.
+
+## Sustentación y distribución del trabajo
+
+- Santiago Palacio Tovar: Arena U y Pídelo U (componentes, signals y servicios).
+- Juan David Ferrer Castillo: mini tienda, laboratorios y rutas protegidas (input, output, model y guards).
