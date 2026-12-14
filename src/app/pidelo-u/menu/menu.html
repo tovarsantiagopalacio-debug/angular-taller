@@ -1,0 +1,11 @@
+<article class="tarjeta pila">
+  <h3>Menú de hoy</h3>
+  <ul class="lista-limpia">
+    @for (p of productos; track p.id) {
+      <li class="fila entre">
+        <span>{{ p.nombre }}</span>
+        <strong>${{ p.precio }}</strong>
+      </li>
+    }
+  </ul>
+</article>

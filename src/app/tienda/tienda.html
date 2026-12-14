@@ -1,0 +1,29 @@
+<h1>Mini tienda · componentes y data binding</h1>
+
+<div class="demuestra">
+  <p><strong>Qué demuestra</strong> (entrega del taller): un mini catálogo con dos componentes hijos, inputs tipados, outputs y un control con <code>model()</code>.</p>
+  <ul>
+    <li><strong>¿Quién es dueño de <code>products</code> y <code>cart</code>?</strong> La Tienda (el padre). Los hijos nunca los cambian.</li>
+    <li><strong><code>[product]</code> es input</strong> porque el dato baja del padre a la tarjeta: <code>input.required&lt;Product&gt;()</code>.</li>
+    <li><strong><code>(buy)</code> es output</strong> porque la acción sube de la tarjeta al padre con el producto y la cantidad (<code>$event</code>).</li>
+    <li><strong><code>[(quantity)]</code> sincroniza</strong> la cantidad de la tarjeta con el <code>QuantityPicker</code>: <code>model(1)</code> = input + output <code>quantityChange</code>.</li>
+    <li>Interpolación <code ngNonBindable>{{ }}</code> (clase → plantilla), <code>[disabled]</code> y <code>[class.agotado]</code> (clase → plantilla), <code>(click)</code> (plantilla → clase).</li>
+  </ul>
+</div>
+
+<p class="confirmacion" role="status" aria-live="polite">{{ confirmacion() }}</p>
+
+<div class="tienda">
+  <section class="pila" aria-labelledby="titulo-catalogo">
+    <h2 id="titulo-catalogo">Catálogo</h2>
+    <div class="rejilla">
+      @for (p of products(); track p.id) {
+        <app-product-card [product]="p" (buy)="onBuy($event)" />
+      }
+    </div>
+  </section>
+
+  <app-cart-summary [items]="cart()" [total]="total()" (remove)="onRemove($event)" />
+</div>
+
+<p class="texto-suave">Productos y precios de ejemplo. Total del pedido: {{ total() | cop }}.</p>

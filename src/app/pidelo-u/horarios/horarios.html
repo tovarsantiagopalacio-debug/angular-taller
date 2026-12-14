@@ -1,0 +1,8 @@
+<section class="pila">
+  <h3>Horarios</h3>
+  <div class="rejilla">
+    @for (h of semana; track h.dia) {
+      <app-horario-card [dia]="h.dia" [abre]="h.abre" [cierra]="h.cierra" [especial]="h.dia === 'Sábado'" />
+    }
+  </div>
+</section>

@@ -1,0 +1,9 @@
+<article class="tarjeta pila">
+  <h3>{{ dia() }}</h3>
+  <p>{{ abre() }} – {{ cierra() }}</p>
+  @if (especial()) {
+    <span class="etiqueta etiqueta-oro">Horario especial</span>
+  } @else {
+    <span class="etiqueta etiqueta-ok">Horario normal</span>
+  }
+</article>

@@ -1,0 +1,57 @@
+<div class="fila entre">
+  <h1>Panel del árbitro</h1>
+  <button class="btn" type="button" (click)="salir()">Cerrar sesión</button>
+</div>
+
+<p class="etiqueta etiqueta-ok">Ruta protegida: llegaste porque <code>arbitroGuard</code> te dejó pasar.</p>
+
+<form class="tarjeta pila" (ngSubmit)="guardar()">
+  <h2>Registrar resultado</h2>
+
+  <div class="marcador">
+    <label class="campo">
+      <span>Local</span>
+      <select name="local" [ngModel]="local()" (ngModelChange)="local.set($event); marcarCambio()">
+        @for (e of equipos; track e) {
+          <option [ngValue]="e">{{ e }}</option>
+        }
+      </select>
+    </label>
+    <label class="campo">
+      <span>Goles local</span>
+      <input name="golesLocal" type="number" min="0" [ngModel]="golesLocal()" (ngModelChange)="golesLocal.set($event ?? 0); marcarCambio()" />
+    </label>
+    <label class="campo">
+      <span>Visitante</span>
+      <select name="visita" [ngModel]="visita()" (ngModelChange)="visita.set($event); marcarCambio()">
+        @for (e of equipos; track e) {
+          <option [ngValue]="e">{{ e }}</option>
+        }
+      </select>
+    </label>
+    <label class="campo">
+      <span>Goles visitante</span>
+      <input name="golesVisita" type="number" min="0" [ngModel]="golesVisita()" (ngModelChange)="golesVisita.set($event ?? 0); marcarCambio()" />
+    </label>
+  </div>
+
+  @if (mismoEquipo()) {
+    <p class="etiqueta etiqueta-alerta" role="alert">Elige dos equipos distintos.</p>
+  }
+  @if (tieneCambios()) {
+    <p class="texto-suave">Hay cambios sin guardar: si sales, el guard <code>canDeactivate</code> te preguntará.</p>
+  }
+
+  <button class="btn btn-principal" type="submit" [disabled]="mismoEquipo()">Guardar resultado</button>
+</form>
+
+<section class="tarjeta pila" aria-labelledby="titulo-resultados">
+  <h2 id="titulo-resultados">Resultados guardados</h2>
+  <ul>
+    @for (r of resultados(); track $index) {
+      <li>{{ r.local }} {{ r.golesLocal }} – {{ r.golesVisita }} {{ r.visita }}</li>
+    } @empty {
+      <li class="texto-suave">Aún no hay resultados.</li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,16 @@
+<article class="tarjeta pila">
+  <h3 aria-live="polite">Tu pedido: {{ carrito.cantidad() }}</h3>
+  <ul class="lista-limpia pila">
+    @for (p of carrito.lista(); track $index) {
+      <app-item-pedido [producto]="p" (quitar)="carrito.quitar($event)" />
+    } @empty {
+      <li class="texto-suave">Tu pedido está vacío. Agrega algo del menú.</li>
+    }
+  </ul>
+  @if (carrito.cantidad() > 0) {
+    <p class="fila entre">
+      <strong>Total: ${{ carrito.total() }}</strong>
+      <button class="btn" type="button" (click)="carrito.vaciar()">Vaciar pedido</button>
+    </p>
+  }
+</article>

@@ -1,0 +1,10 @@
+<article class="tarjeta pila">
+  <h3>Menú de hoy</h3>
+  @for (p of productos; track p.id) {
+    <p class="fila entre">
+      <span>{{ p.nombre }} · ${{ p.precio }}</span>
+      <button class="btn" type="button" (click)="carrito.agregar(p)">Agregar</button>
+    </p>
+  }
+  <p class="texto-suave">Mira el encabezado de arriba: cambia aunque este menú no le pase nada.</p>
+</article>

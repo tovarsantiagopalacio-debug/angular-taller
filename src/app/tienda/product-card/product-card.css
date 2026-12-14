@@ -1,0 +1,6 @@
+:host { display: block; }
+h3, p { margin: 0; }
+.precio { font-size: 1.5rem; font-weight: 700; }
+.subtotal { font-size: 1rem; }
+.agotado { opacity: 0.75; border-style: dashed; }
+.etiqueta-alerta { justify-self: start; }

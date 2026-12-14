@@ -1,0 +1,7 @@
+<header>
+  <b class="marca">Pídelo U · Cafetería Byte</b>
+  <span class="carrito" aria-live="polite">
+    Carrito: <strong>{{ carrito.cantidad() }}</strong>
+    {{ carrito.cantidad() === 1 ? 'producto' : 'productos' }} · ${{ carrito.total() }}
+  </span>
+</header>

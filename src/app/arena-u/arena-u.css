@@ -3,6 +3,10 @@
   gap: var(--esp-3);
 }
 
+/* Los hijos de la rejilla no deben crecer más que la pantalla:
+   así la barra de niveles hace scroll en vez de empujar la página. */
+:host > * { min-width: 0; }
+
 .niveles ul {
   list-style: none;
   margin: 0;

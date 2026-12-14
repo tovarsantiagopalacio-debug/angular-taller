@@ -1,0 +1,17 @@
+<article class="tarjeta pila">
+  <h3 aria-live="polite">Mis favoritos: {{ favoritos.cuantos() }}</h3>
+  <div class="fila">
+    @for (p of productos; track p.id) {
+      <button class="btn" type="button" (click)="favoritos.marcar(p.id)" [attr.aria-pressed]="esFavorito(p.id)">
+        @if (esFavorito(p.id)) {
+          ★ {{ p.nombre }} (marcado)
+        } @else {
+          Marcar {{ p.nombre }}
+        }
+      </button>
+    }
+  </div>
+  <button class="btn" type="button" (click)="favoritos.limpiar()" [disabled]="favoritos.cuantos() === 0">
+    Limpiar
+  </button>
+</article>
