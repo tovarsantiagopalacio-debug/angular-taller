@@ -1,0 +1,39 @@
+:host {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.portada {
+  background: var(--marca);
+  color: #fff;
+  border-radius: var(--radio);
+  padding: var(--esp-4) var(--esp-3);
+}
+
+.antetitulo {
+  font-family: var(--fuente-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  color: var(--acento);
+  text-transform: uppercase;
+}
+
+.bajada {
+  max-width: 60ch;
+  color: #dfe2ff;
+  font-size: 1.125rem;
+}
+
+.autor { margin: 0; color: #dfe2ff; }
+.autor strong { color: #fff; }
+
+.seccion {
+  display: grid;
+  gap: var(--esp-1);
+  align-content: start;
+}
+
+.seccion p { margin: 0; }
+.seccion .btn { justify-self: start; margin-top: var(--esp-1); }
+
+.como ol { margin: 0; padding-left: var(--esp-3); display: grid; gap: var(--esp-1); }

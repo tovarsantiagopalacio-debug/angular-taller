@@ -1,0 +1,42 @@
+<section class="tarjeta pila">
+  <div class="fila">
+    <h3>Copa Pixel 2026</h3>
+    <!-- @switch: el estado se dice con palabra + ícono, no solo con color -->
+    @switch (estado) {
+      @case ('programado') {
+        <span class="etiqueta etiqueta-info">🗓 Programado</span>
+      }
+      @case ('en-vivo') {
+        <span class="etiqueta etiqueta-alerta">● En vivo</span>
+      }
+      @default {
+        <span class="etiqueta etiqueta-ok">✓ Finalizado</span>
+      }
+    }
+  </div>
+
+  <ol class="lista">
+    @for (e of equipos; track e.id) {
+      <li>{{ $index + 1 }}. {{ e.nombre }}</li>
+    } @empty {
+      <li class="vacio">Aún no hay equipos. ¡Sé el primero!</li>
+    }
+  </ol>
+
+  @if (equipos.length >= cuposMax) {
+    <p class="aviso">Inscripciones cerradas: {{ cuposMax }} de {{ cuposMax }} equipos.</p>
+  } @else {
+    <button class="btn btn-principal" type="button" (click)="inscribirEquipo()">Inscribir equipo</button>
+  }
+
+  <fieldset>
+    <legend>Probar los bordes</legend>
+    <div class="fila">
+      <button class="btn" type="button" (click)="vaciar()">Lista vacía</button>
+      <button class="btn" type="button" (click)="llenar()">Llenar los 16 cupos</button>
+      <button class="btn" type="button" (click)="cambiarEstado('programado')">Programado</button>
+      <button class="btn" type="button" (click)="cambiarEstado('en-vivo')">En vivo</button>
+      <button class="btn" type="button" (click)="cambiarEstado('finalizado')">Finalizado</button>
+    </div>
+  </fieldset>
+</section>

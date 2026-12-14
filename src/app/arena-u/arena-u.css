@@ -1,0 +1,48 @@
+:host {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.niveles ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--esp-1);
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.niveles a {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  min-height: 44px;
+  padding: 0 var(--esp-2);
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.numero {
+  font-family: var(--fuente-mono);
+  font-size: 0.875rem;
+  color: var(--marca-2);
+}
+
+.niveles a.activo {
+  border-color: var(--marca);
+  background: var(--marca);
+  color: #fff;
+}
+
+.niveles a.activo .numero { color: var(--acento); }
+
+.nivel {
+  display: grid;
+  gap: var(--esp-3);
+}

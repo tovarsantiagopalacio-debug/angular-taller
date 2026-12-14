@@ -1,0 +1,29 @@
+<section class="tarjeta pila">
+  <h3>Inscripciones a la Copa Pixel</h3>
+
+  <!-- La cifra siempre con contexto: "Quedan 13 de 16 cupos" -->
+  <p class="cifra" aria-live="polite">
+    Quedan <strong>{{ cuposLibres() }}</strong> de {{ cuposMax }} cupos · {{ ocupacion() }} % ocupado
+  </p>
+  <progress max="100" [value]="ocupacion()" aria-label="Ocupación del torneo"></progress>
+
+  @if (lleno()) {
+    <p class="completo">✓ Torneo completo</p>
+  } @else {
+    <form class="fila" (ngSubmit)="inscribir(nuevo)">
+      <label class="campo">
+        Nombre del equipo
+        <input [(ngModel)]="nuevo" name="nuevo-equipo" />
+      </label>
+      <button class="btn btn-principal" type="submit">Inscribir</button>
+    </form>
+  }
+
+  <ol class="lista">
+    @for (nombre of inscritos(); track $index) {
+      <li>{{ nombre }}</li>
+    }
+  </ol>
+
+  <button class="btn" type="button" (click)="reiniciar()">Reiniciar inscripciones</button>
+</section>

@@ -1,0 +1,106 @@
+/* Mobile first: barra arriba; desde 1024 px, menú lateral fijo. */
+.saltar {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--acento);
+  color: var(--acento-tinta);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.saltar:focus { left: 8px; }
+
+.barra {
+  background: var(--marca);
+  color: #fff;
+  padding: var(--esp-2);
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-weight: 900;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--esp-1);
+  overflow-x: auto;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--esp-2);
+  border-radius: 10px;
+  color: #dfe2ff;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+nav a:hover { background: rgb(255 255 255 / 10%); color: #fff; }
+
+/* Activo con fondo + texto en negrita, no solo color */
+nav a.activo {
+  background: #fff;
+  color: var(--marca);
+  font-weight: 800;
+}
+
+nav a:focus-visible { outline-color: var(--acento); }
+
+main {
+  padding: var(--esp-3) var(--esp-2) var(--esp-6);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+main:focus { outline: none; }
+
+@media (min-width: 1024px) {
+  .cascaron {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    min-height: 100vh;
+  }
+
+  .barra {
+    align-content: start;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: var(--esp-3) var(--esp-2);
+  }
+
+  nav ul { flex-direction: column; overflow: visible; }
+
+  main {
+    padding: var(--esp-4);
+    width: 100%;
+  }
+}

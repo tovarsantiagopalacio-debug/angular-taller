@@ -1,0 +1,19 @@
+<article class="tarjeta equipo" [class.lleno]="cupos === 0">
+  <div class="cabeza">
+    <img [src]="escudo" [alt]="'Escudo de ' + nombre" width="56" height="56" />
+    <h3>{{ nombre }}</h3>
+  </div>
+
+  <label class="campo">
+    Tu apodo
+    <input [(ngModel)]="apodo" name="apodo" autocomplete="nickname" />
+  </label>
+
+  <button class="btn btn-principal" type="button" [disabled]="cupos === 0" (click)="inscribirme()">
+    {{ cupos === 0 ? 'Sin cupos' : 'Inscribirme' }}
+  </button>
+
+  <p aria-live="polite">
+    Hola, <strong>{{ apodo || 'jugador/a' }}</strong>. Cupos: <strong>{{ cupos }}</strong>
+  </p>
+</article>

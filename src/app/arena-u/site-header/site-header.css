@@ -1,0 +1,38 @@
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio);
+  background: linear-gradient(120deg, #1c2152, #2d3590);
+  color: #fff;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--acento);
+  font-size: 1.5rem;
+}
+
+.nombre { margin: 0; font-size: 1.375rem; font-weight: 800; }
+
+.lema {
+  margin: 0;
+  font-family: var(--fuente-mono);
+  font-size: 0.875rem;
+  color: var(--acento);
+  text-transform: uppercase;
+}
+
+.torneo {
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}

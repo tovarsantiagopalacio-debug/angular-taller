@@ -1,0 +1,39 @@
+<section class="portada">
+  <p class="antetitulo">Trabajo de Angular 22 · standalone · signals</p>
+  <h1>Taller Angular 22</h1>
+  <p class="bajada">
+    Una sola app que reúne los ejercicios de las guías del curso. Cada sección del menú es
+    una ruta y cubre una guía.
+  </p>
+  <p class="autor">Autor: <strong>(por completar)</strong></p>
+</section>
+
+<section class="pila">
+  <h2>Qué guía cubre cada sección</h2>
+
+  <div class="rejilla">
+    @for (s of secciones; track s.ruta) {
+      <article class="tarjeta seccion">
+        <h3>{{ s.nombre }}</h3>
+        <p class="texto-suave"><strong>Guía:</strong> {{ s.guia }}</p>
+        <p>{{ s.temas }}</p>
+        @if (s.lista) {
+          <a class="btn btn-principal" [routerLink]="s.ruta">Abrir {{ s.nombre }}</a>
+        } @else {
+          <span class="etiqueta etiqueta-info">En construcción</span>
+        }
+      </article>
+    } @empty {
+      <p>Aún no hay secciones.</p>
+    }
+  </div>
+</section>
+
+<section class="tarjeta como">
+  <h2>Cómo correrlo</h2>
+  <ol>
+    <li><code>npm install</code></li>
+    <li><code>npx ng serve</code> y abrir <code>http://localhost:4200</code></li>
+    <li><code>npx ng test --watch=false</code> para las pruebas</li>
+  </ol>
+</section>

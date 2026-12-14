@@ -1,0 +1,34 @@
+<section class="tarjeta pila">
+  <div class="marcador">
+    <div class="lado">
+      <span class="equipo">{{ nombreLocal }}</span>
+      <span class="goles">{{ local() }}</span>
+    </div>
+    <span class="guion" aria-hidden="true">–</span>
+    <div class="lado">
+      <span class="equipo">{{ nombreVisita }}</span>
+      <span class="goles">{{ visita() }}</span>
+    </div>
+  </div>
+
+  <p class="mensaje" aria-live="polite">{{ mensaje() }}</p>
+
+  <div class="botones">
+    <button class="btn btn-principal" type="button" [disabled]="!enJuego()" (click)="gol('local')">
+      +1 {{ nombreLocal }}
+    </button>
+    <button class="btn btn-principal" type="button" [disabled]="!enJuego()" (click)="gol('visita')">
+      +1 {{ nombreVisita }}
+    </button>
+  </div>
+
+  <div class="fila">
+    <button class="btn" type="button" [disabled]="!enJuego() || !hayGoles()" (click)="deshacer()">
+      Deshacer último gol
+    </button>
+    @if (enJuego()) {
+      <button class="btn" type="button" (click)="terminar()">Terminar partido</button>
+    }
+    <button class="btn" type="button" (click)="reiniciar()">Reiniciar</button>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+:host { display: block; }
+
+.jugador {
+  display: grid;
+  gap: var(--esp-1);
+  justify-items: center;
+  text-align: center;
+}
+
+.jugador h3,
+.jugador p { margin: 0; }
+
+.foto { border-radius: 50%; }
+
+.campo { width: 100%; text-align: left; margin-top: var(--esp-1); }

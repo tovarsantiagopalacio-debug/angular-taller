@@ -1,0 +1,15 @@
+<article class="tarjeta jugador">
+  <img class="foto" [src]="foto" [alt]="'Foto de ' + apodo" width="96" height="96" />
+  <h3>{{ apodo }}</h3>
+  <p class="texto-suave">{{ rol }} · {{ puntos }} pts</p>
+
+  <button class="btn btn-principal" type="button" (click)="seguir()">
+    {{ siguiendo ? 'Seguir otra vez' : 'Seguir' }}
+  </button>
+  <p aria-live="polite"><strong>{{ seguidores }}</strong> seguidores</p>
+
+  <label class="campo">
+    Cambiar apodo
+    <input [(ngModel)]="apodo" name="apodo-jugador" />
+  </label>
+</article>
