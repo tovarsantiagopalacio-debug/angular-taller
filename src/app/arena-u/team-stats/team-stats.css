@@ -1,0 +1,29 @@
+:host { display: block; }
+
+h3,
+p { margin: 0; }
+
+.resumen { font-size: 1.25rem; }
+
+.tabla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--esp-1);
+  margin: 0;
+}
+
+.tabla div {
+  padding: var(--esp-1);
+  border-radius: 8px;
+  background: var(--fondo);
+  text-align: center;
+}
+
+dt { font-size: 0.875rem; color: var(--tinta-suave); }
+
+dd {
+  margin: 0;
+  font-family: var(--fuente-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+}

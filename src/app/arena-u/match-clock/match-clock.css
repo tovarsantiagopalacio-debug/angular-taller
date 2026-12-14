@@ -1,0 +1,21 @@
+:host { display: block; }
+
+.reloj { text-align: center; }
+
+.tiempo {
+  margin: 0;
+  font-family: var(--fuente-mono);
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--marca);
+}
+
+.fin {
+  margin: 0;
+  font-weight: 700;
+  color: var(--alerta);
+}
+
+.centro { justify-content: center; }
+
+p { margin: 0; }

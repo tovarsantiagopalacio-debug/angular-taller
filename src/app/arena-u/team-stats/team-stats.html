@@ -1,0 +1,27 @@
+<section class="tarjeta pila">
+  <div class="fila">
+    <h3>{{ equipo }}</h3>
+    @if (invicto()) {
+      <span class="etiqueta etiqueta-ok">✓ Invicto</span>
+    } @else {
+      <span class="etiqueta etiqueta-alerta">Ya perdió</span>
+    }
+  </div>
+
+  <p class="resumen" aria-live="polite">
+    <strong>{{ puntos() }} puntos</strong> en {{ jugados() }} partidos
+  </p>
+
+  <dl class="tabla">
+    <div><dt>Ganados</dt><dd>{{ ganados() }}</dd></div>
+    <div><dt>Empates</dt><dd>{{ empates() }}</dd></div>
+    <div><dt>Perdidos</dt><dd>{{ perdidos() }}</dd></div>
+  </dl>
+
+  <div class="fila">
+    <button class="btn btn-principal" type="button" (click)="ganados.update(g => g + 1)">+ Ganado</button>
+    <button class="btn" type="button" (click)="empates.update(e => e + 1)">+ Empate</button>
+    <button class="btn" type="button" (click)="perdidos.update(p => p + 1)">+ Perdido</button>
+    <button class="btn" type="button" (click)="reiniciar()">Reiniciar</button>
+  </div>
+</section>

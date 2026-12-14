@@ -1,0 +1,25 @@
+:host { display: block; }
+
+h3,
+p { margin: 0; }
+
+.cifra { font-size: 1.125rem; }
+
+progress {
+  width: 100%;
+  height: 16px;
+  accent-color: var(--marca-2);
+}
+
+form { align-items: end; }
+.campo { flex: 1 1 200px; }
+
+.completo { font-weight: 700; color: var(--ok); }
+
+.lista {
+  margin: 0;
+  padding-left: var(--esp-3);
+  columns: 2;
+}
+
+.pila > .btn { justify-self: start; }

@@ -1,0 +1,21 @@
+<section class="tarjeta pila reloj">
+  <p class="tiempo" role="timer" aria-live="off">{{ segundos() }} s</p>
+
+  @if (segundos() === 0) {
+    <p class="fin" aria-live="polite">⏱ ¡Tiempo cumplido!</p>
+  }
+
+  <div class="fila centro">
+    @if (corriendo()) {
+      <button class="btn btn-principal" type="button" (click)="pausar()">Pausar</button>
+    } @else {
+      <button class="btn btn-principal" type="button" [disabled]="segundos() === 0" (click)="iniciar()">
+        Iniciar
+      </button>
+    }
+    <button class="btn" type="button" (click)="tic()" [disabled]="segundos() === 0">−1 s (tic)</button>
+    <button class="btn" type="button" (click)="reiniciar()">Reiniciar</button>
+  </div>
+
+  <p class="texto-suave">Pausas: <strong>{{ pausas() }}</strong></p>
+</section>

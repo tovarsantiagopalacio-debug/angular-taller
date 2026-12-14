@@ -1,0 +1,72 @@
+:host {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+h2,
+p { margin: 0; }
+
+.elegir {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--esp-2);
+}
+
+.error { color: var(--alerta); font-weight: 700; }
+
+.marcador {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-2);
+  border-radius: var(--radio);
+  background: var(--fondo);
+}
+
+.lado {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-1);
+  text-align: center;
+}
+
+.nombre { font-weight: 700; }
+
+.goles {
+  font-family: var(--fuente-mono);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--marca);
+}
+
+.guion { font-size: 2rem; align-self: center; }
+
+.veredicto { font-size: 1.125rem; text-align: center; }
+
+.acciones { justify-content: center; }
+
+.historial {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.historial li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-1);
+  padding: var(--esp-1) 12px;
+  border-radius: 8px;
+  background: var(--fondo);
+}
+
+.vacio { font-style: italic; }
+
+.pila > .btn { justify-self: start; }

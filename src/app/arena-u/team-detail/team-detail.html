@@ -1,0 +1,46 @@
+<section class="tarjeta pila">
+  <div class="fila">
+    <h3>{{ equipo }}</h3>
+    <span class="etiqueta">{{ jugadores.length }} de {{ maximo }} jugadores</span>
+  </div>
+
+  <ol class="lista">
+    @for (j of jugadores; track j.id) {
+      <li>
+        <span>{{ $index + 1 }}. {{ j.apodo }}</span>
+        @switch (j.rol) {
+          @case ('capitan') {
+            <span class="etiqueta etiqueta-oro">★ Capitán</span>
+          }
+          @case ('titular') {
+            <span class="etiqueta etiqueta-info">Titular</span>
+          }
+          @default {
+            <span class="etiqueta">Suplente</span>
+          }
+        }
+        <button class="btn quitar" type="button" (click)="salir(j.id)" [attr.aria-label]="'Sacar a ' + j.apodo">
+          Sacar
+        </button>
+      </li>
+    } @empty {
+      <li class="vacio">Este equipo no tiene jugadores todavía. Usa «Unirme» para ser el primero.</li>
+    }
+  </ol>
+
+  @if (jugadores.length === maximo) {
+    <p class="completo">✓ Equipo completo</p>
+  } @else {
+    <button class="btn btn-principal" type="button" (click)="unirme()">Unirme</button>
+  }
+
+  <fieldset>
+    <legend>Probar los bordes</legend>
+    <div class="fila">
+      <button class="btn" type="button" (click)="vaciar()">Lista vacía</button>
+      <button class="btn" type="button" [disabled]="jugadores.length === maximo" (click)="unirme('reserva')">
+        Unir con rol desconocido
+      </button>
+    </div>
+  </fieldset>
+</section>

@@ -1,0 +1,22 @@
+:host { display: block; }
+
+.equipo {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.cabeza h3 { margin: 0; }
+
+p { margin: 0; }
+
+/* [class.lleno]: el estado también se dice con texto ("Sin cupos") */
+.lleno {
+  border-style: dashed;
+  background: #f7f7fa;
+}

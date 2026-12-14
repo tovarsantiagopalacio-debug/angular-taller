@@ -1,0 +1,113 @@
+<article class="tarjeta pila partido">
+  <div class="fila">
+    <h2>Partido de la Copa Pixel</h2>
+    @switch (estado()) {
+      @case ('programado') {
+        <span class="etiqueta etiqueta-info">🗓 Programado</span>
+      }
+      @case ('en-vivo') {
+        <span class="etiqueta etiqueta-alerta">● En vivo</span>
+      }
+      @default {
+        <span class="etiqueta etiqueta-ok">✓ Finalizado</span>
+      }
+    }
+  </div>
+
+  @if (estado() === 'programado') {
+    <div class="elegir">
+      <label class="campo">
+        Local
+        <select [ngModel]="localId()" (ngModelChange)="localId.set($event)" name="local">
+          @for (e of equipos; track e.id) {
+            <option [ngValue]="e.id">{{ e.nombre }}</option>
+          }
+        </select>
+      </label>
+      <label class="campo">
+        Visita
+        <select [ngModel]="visitaId()" (ngModelChange)="visitaId.set($event)" name="visita">
+          @for (e of equipos; track e.id) {
+            <option [ngValue]="e.id">{{ e.nombre }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @if (mismosEquipos()) {
+      <p class="error" role="alert">Elige dos equipos distintos para poder iniciar.</p>
+    }
+  }
+
+  <div class="marcador">
+    <div class="lado">
+      <img [src]="local().escudo" [alt]="'Escudo de ' + local().nombre" width="64" height="64" />
+      <span class="nombre">{{ local().nombre }}</span>
+      <span class="goles">{{ golesLocal() }}</span>
+      @if (estado() === 'en-vivo') {
+        <button class="btn btn-principal" type="button" (click)="gol('local')">+1 gol</button>
+      }
+    </div>
+    <span class="guion" aria-hidden="true">–</span>
+    <div class="lado">
+      <img [src]="visita().escudo" [alt]="'Escudo de ' + visita().nombre" width="64" height="64" />
+      <span class="nombre">{{ visita().nombre }}</span>
+      <span class="goles">{{ golesVisita() }}</span>
+      @if (estado() === 'en-vivo') {
+        <button class="btn btn-principal" type="button" (click)="gol('visita')">+1 gol</button>
+      }
+    </div>
+  </div>
+
+  <p class="veredicto" aria-live="polite">
+    @if (ganador(); as nombre) {
+      {{ estado() === 'finalizado' ? 'Ganó' : 'Va ganando' }} <strong>{{ nombre }}</strong>
+      por {{ diferencia() }} {{ diferencia() === 1 ? 'gol' : 'goles' }}.
+    } @else {
+      Empate {{ golesLocal() }} – {{ golesVisita() }}.
+    }
+  </p>
+
+  <div class="fila acciones">
+    @switch (estado()) {
+      @case ('programado') {
+        <button class="btn btn-principal" type="button" [disabled]="mismosEquipos()" (click)="iniciar()">
+          Iniciar partido
+        </button>
+      }
+      @case ('en-vivo') {
+        <button class="btn" type="button" (click)="finalizar()">Finalizar y guardar</button>
+      }
+      @default {
+        <button class="btn btn-principal" type="button" (click)="nuevoPartido()">Nuevo partido</button>
+      }
+    }
+  </div>
+</article>
+
+<section class="tarjeta pila">
+  <div class="fila">
+    <h2>Historial de partidos</h2>
+    <span class="texto-suave">💾 Guardado en este dispositivo</span>
+  </div>
+
+  <ol class="historial">
+    @for (r of historial(); track r.id) {
+      <li>
+        <span>{{ r.local }} <strong>{{ r.golesLocal }} – {{ r.golesVisita }}</strong> {{ r.visita }}</span>
+        @if (r.golesLocal === r.golesVisita) {
+          <span class="etiqueta">Empate</span>
+        } @else {
+          <span class="etiqueta etiqueta-ok">
+            Ganó {{ r.golesLocal > r.golesVisita ? r.local : r.visita }}
+          </span>
+        }
+      </li>
+    } @empty {
+      <li class="vacio">Aún no hay partidos jugados. Inicia uno y finalízalo para verlo aquí.</li>
+    }
+  </ol>
+
+  @if (historial().length > 0) {
+    <button class="btn" type="button" (click)="borrarHistorial()">Borrar historial</button>
+  }
+</section>

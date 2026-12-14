@@ -1,0 +1,44 @@
+:host { display: block; }
+
+.marcador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-3);
+  padding: var(--esp-2);
+  border-radius: var(--radio);
+  background: var(--marca);
+  color: #fff;
+}
+
+.lado {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.equipo { font-weight: 600; }
+
+.goles {
+  font-family: var(--fuente-mono);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.guion { font-size: 2rem; }
+
+.mensaje {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Botones grandes y separados para no equivocarse de equipo */
+.botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-2);
+}
+
+.botones .btn { min-height: 56px; }
